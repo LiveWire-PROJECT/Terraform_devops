@@ -4,9 +4,6 @@ resource "azuread_user" "devops_users" {
     ken     = "Ken Tanaka"
     faraz   = "Faraz Khan"
     mutsumi = "Mutsumi Ito"
-    peter   = "Peter Johnson"
-    steve   = "Steve Brown"
-    braja   = "Braja Das"
   }
     
   user_principal_name = "${each.key}@waipayan649gmail.onmicrosoft.com"
@@ -35,4 +32,25 @@ resource "azuread_group" "group1" {
 
   
 }
+
+resource "azurerm_role_assignment" "acr_push" {
+  scope                = azurerm_container_registry.acr.id
+  role_definition_name = "AcrPush"
+  principal_id         = azuread_group.devops_group.object_id
+}
+
+resource "azurerm_role_assignment" "acr_push" {
+  scope                = azurerm_container_registry.acr.id
+  role_definition_name = "AcrPull"
+  principal_id         = azuread_group.devops_group.object_id
+}
+
+resource "azurerm_role_assignment" "acr_push" {
+  scope                = azurerm_container_registry.acr.id
+  role_definition_name = "AcrDelete"
+  principal_id         = azuread_group.devops_group.object_id
+}
+
+
+
 
